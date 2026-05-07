@@ -1,6 +1,6 @@
 {
     "application": {
-        "title": "Requirements Engineering Friend Tracker (FS2026)",
+        "title": "RE Bortolin Gross Salih Friend Tracker (FS2026)",
         "formList": [
             {
                 "id": "FriendForm",
@@ -22,7 +22,7 @@
                         "required": true
                     },
                     {
-                        "id":   "location",
+                        "id": "location",
                         "type": "autocomplete",
                         "name": "Location",
                         "url": "/location",
@@ -34,6 +34,14 @@
                         "type": "date",
                         "name": "Birthday",
                         "width": 2
+                    },
+                    {
+                    "id": "group",
+                    "type": "autocomplete",
+                    "name": "Group",
+                    "url": "/group",
+                    "form": "GroupForm",
+                    "width": 2 
                     },
                     {
                         "id": "comment",
@@ -89,7 +97,7 @@
                 "url": "/friend/:friendKey/activity",
                 "formFieldList": [
                     {
-                        "id":   "activity",
+                        "id": "activity",
                         "type": "autocomplete",
                         "name": "Activity",
                         "url": "/activity",
@@ -97,6 +105,32 @@
                         "readonly": true,
                         "form": "ActivityForm",
                         "width": 2
+                    },
+                    {
+                        "type": "deleteButton",
+                        "name": "Delete"
+                    },
+                    {
+                        "type": "cancelButton",
+                        "name": "Cancel"
+                    },
+                    {
+                        "type": "okButton",
+                        "name": "Ok"
+                    }
+                ]
+            },
+            {
+                "id": "GroupForm",
+                "title": "Group",
+                "url": "/group",
+                "formFieldList": [
+                    {
+                        "id": "name",
+                        "type": "text",
+                        "name": "GroupName",
+                        "width": 2,
+                        "required": true
                     },
                     {
                         "type": "deleteButton",
@@ -131,6 +165,13 @@
                         "icon": "fa-cubes",
                         "color": "yellow",
                         "page": "locationspage"
+                    },
+                    {
+                        "type": "button",
+                        "name": "Groups",
+                        "icon": "fas fa-users-slash",
+                        "color": "wisteria",
+                        "page": "groupspage"
                     }
                 ]
             },
@@ -185,6 +226,33 @@
                         "url": "/location",
                         "form": {
                             "form": "LocationForm"
+                        }
+                    }
+                ]
+            },
+            {
+                "id": "groupspage",
+                "elementList": [
+                    {
+                        "type": "backbutton"
+                    },
+                    {
+                        "type": "newButton",
+                        "name": "NewGroup",
+                        "icon": "fa-weixin",
+                        "color": "green",
+                        "form": {
+                            "form": "GroupForm"
+                        }
+                    },
+                    {
+                        "type": "list",
+                        "icon": "fa-weixin",
+                        "color": "wisteria",
+                        "search": true,
+                        "url": "/group",
+                        "form": {
+                            "form": "GroupForm"
                         }
                     }
                 ]
